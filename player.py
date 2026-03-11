@@ -1,3 +1,4 @@
+from shot import Shot
 import circleshape
 import constants as c
 import pygame
@@ -33,6 +34,11 @@ class Player(circleshape.CircleShape):
         )
         self.position += movement_vector
 
+    def shoot(self, dt):
+        x, y = self.position
+        fire = Shot(x, y)
+        fire.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * c.PLAYER_SHOT_SPEED
+
     def update(self, dt):
         keys = pygame.key.get_pressed()
 
@@ -44,3 +50,5 @@ class Player(circleshape.CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot(dt)
