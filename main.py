@@ -18,6 +18,7 @@ def main():
             if event.type == pygame.QUIT:
                 return 0
             pass
+        p1.update(dt)
         screen.fill("black")
         p1.draw(screen)
         pygame.display.flip()
